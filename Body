@@ -1,0 +1,99 @@
+<div class="card">
+<h3>📊 Forme des équipes</h3>
+
+<h4>Équipe domicile</h4>
+<label>Buts marqués sur les 5 derniers matchs</label>
+<input type="number" id="homeScored" value="8">
+
+<label>Buts encaissés</label>
+<input type="number" id="homeConceded" value="4">
+
+<h4>Équipe extérieure</h4>
+<label>Buts marqués sur les 5 derniers matchs</label>
+<input type="number" id="awayScored" value="6">
+
+<label>Buts encaissés</label>
+<input type="number" id="awayConceded" value="7">
+
+<button onclick="formAnalysis()">ANALYSER LA FORME</button>
+
+<div id="formResult"></div>
+</div>
+
+<script>
+function formAnalysis() {
+ const hs = Number(document.getElementById("homeScored").value);
+ const hc = Number(document.getElementById("homeConceded").value);
+ const as = Number(document.getElementById("awayScored").value);
+ const ac = Number(document.getElementById("awayConceded").value);
+
+ const values = [hs,hc,as,ac];
+
+ if(values.some(x => !Number.isFinite(x) || x < 0 || x > 100)) {
+   document.getElementById("formResult").innerHTML =
+   "Vérifie les valeurs saisies.";
+   return;
+ }
+
+ document.getElementById("formResult").innerHTML = `
+ <hr>
+ <h4>Résultats statistiques</h4>
+ Domicile : ${(hs/5).toFixed(2)} buts marqués par match.<br>
+ Domicile : ${(hc/5).toFixed(2)} buts encaissés par match.<br>
+ Extérieur : ${(as/5).toFixed(2)} buts marqués par match.<br>
+ Extérieur : ${(ac/5).toFixed(2)} buts encaissés par match.<br>
+ <br>
+ <b>Équipe avec la meilleure attaque :</b>
+ ${hs > as ? "Domicile" : as > hs ? "Extérieur" : "Égalité"}
+ `;
+}
+</script><div class="card">
+<h3>📊 Forme des équipes</h3>
+
+<h4>Équipe domicile</h4>
+<label>Buts marqués sur les 5 derniers matchs</label>
+<input type="number" id="homeScored" value="8">
+
+<label>Buts encaissés</label>
+<input type="number" id="homeConceded" value="4">
+
+<h4>Équipe extérieure</h4>
+<label>Buts marqués sur les 5 derniers matchs</label>
+<input type="number" id="awayScored" value="6">
+
+<label>Buts encaissés</label>
+<input type="number" id="awayConceded" value="7">
+
+<button onclick="formAnalysis()">ANALYSER LA FORME</button>
+
+<div id="formResult"></div>
+</div>
+
+<script>
+function formAnalysis() {
+ const hs = Number(document.getElementById("homeScored").value);
+ const hc = Number(document.getElementById("homeConceded").value);
+ const as = Number(document.getElementById("awayScored").value);
+ const ac = Number(document.getElementById("awayConceded").value);
+
+ const values = [hs,hc,as,ac];
+
+ if(values.some(x => !Number.isFinite(x) || x < 0 || x > 100)) {
+   document.getElementById("formResult").innerHTML =
+   "Vérifie les valeurs saisies.";
+   return;
+ }
+
+ document.getElementById("formResult").innerHTML = `
+ <hr>
+ <h4>Résultats statistiques</h4>
+ Domicile : ${(hs/5).toFixed(2)} buts marqués par match.<br>
+ Domicile : ${(hc/5).toFixed(2)} buts encaissés par match.<br>
+ Extérieur : ${(as/5).toFixed(2)} buts marqués par match.<br>
+ Extérieur : ${(ac/5).toFixed(2)} buts encaissés par match.<br>
+ <br>
+ <b>Équipe avec la meilleure attaque :</b>
+ ${hs > as ? "Domicile" : as > hs ? "Extérieur" : "Égalité"}
+ `;
+}
+</script>
